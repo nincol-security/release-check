@@ -16,7 +16,20 @@ You need:
 
 ## Step 1: add the file
 
-Create `.github/workflows/release-check.yml` on a new branch:
+Open your project on github.com. Above the list of files, choose **Add file**, then **Create new
+file**. If you prefer your own editor, create the same file on a new branch there.
+
+### File name
+
+Paste this into the field for the file name. The two slashes put the file into the right folders.
+
+```text
+.github/workflows/release-check.yml
+```
+
+### File content
+
+Paste this into the large field below the name:
 
 ```yaml
 name: Release Check
@@ -58,14 +71,26 @@ jobs:
       - uses: nincol-security/release-check/publish@58be3b838857ed5d2d39e27d62f2e99aee203e6a # v1.0.0
 ```
 
-The file is ready to use. If your main branch is not called `main`, change that name in the two places
-where it stands. Or open [nincol.com/release-check/set-up](https://nincol.com/release-check/set-up), type the
-name of your branch, and copy the finished file.
+The file is ready to use. If your main branch, the one your website is published from today, is not
+called `main`, change that name in the two places where it stands. Or open
+[nincol.com/release-check/set-up](https://nincol.com/release-check/set-up), type the name of your
+branch, and copy the finished file.
 
 The long number after the `@` is the exact version. It is already filled in, so leave it as it is.
 You need no account with Nincol and no key.
 
-What the parts do:
+### Save it
+
+1. Choose **Commit changes...**.
+2. Pick the option that creates a new branch, then choose **Propose changes**.
+3. Choose **Create pull request**.
+
+**What you see:** a check named "Release Check" starts by itself on the pull request. "Move live
+forward" is skipped, because nothing is published from a pull request.
+
+### What the parts of the file do
+
+You do not need this to go on.
 
 | Part | Why it is there |
 | --- | --- |
@@ -79,44 +104,42 @@ What the parts do:
 | `contents: write` | Lets the second job move `live` |
 | `statuses: write` | Lets the second job mark the commit as published by Release Check |
 
-Commit the file, push the branch and open a pull request.
+## Step 2: read the result and merge
 
-**What you see:** a check named "Release Check" on the pull request. Click it, then open
-**Summary** to read the result. "Move live forward" is skipped, because nothing is published from
-a pull request.
-
-## Step 2: read the first result
+On the pull request, open the check "Release Check", then **Summary**. The first line is the result.
 
 There is no `live` yet, so your change is compared with the branch it goes into. Problems that
 were already in the project are listed, but they do not stop it.
 
-- **Passed:** merge the change. If the headline says that some parts were not looked at, read that
-  list first.
+- **Passed:** choose **Merge pull request**, then **Confirm merge**. If the first line says that some
+  parts were not looked at, read that list before you merge.
 - **Stopped:** the change adds a serious problem. [Fix it](results.md#what-to-do-when-a-change-is-stopped),
   or [accept it for a while](accepting.md) if you have a good reason.
 - **Could not check:** the result gives the reason.
   [The causes and what to do](results.md#could-not-check).
 
-After the merge, the check runs on `main`. With no `live` to compare with, everything it finds
+After the merge, the check runs once more, on `main`. You find that run under **Actions**. With no `live` to compare with, everything it finds
 there counts as old. If it passes, the second job creates `live`.
+You never create `live` yourself, and you never work in it.
 
-**What you see:** a run on `main` where both jobs are green, and a new branch called `live`. This
-shows that both hold the same commit:
+**What you see:** a run on `main` where both jobs are green, and a new branch called `live` in the
+list of branches. If you use a terminal, this shows that both hold the same commit:
 
 ```bash
 git fetch origin
 git rev-parse origin/main origin/live
 ```
 
-You should see the same commit twice. Do not go on until you do.
+It prints the same commit twice. Do not go on before the branch `live` is there.
 
 Take the old problems seriously, passwords first. `live` starts with them inside, so they will
 not stop later changes.
 
-## Step 3: publish from `live`
+## Step 3: tell your host to publish `live`
 
-Now tell your host to watch `live` instead of `main`. Do one site at a time and look at it after
-each change.
+`live` is the branch that the check made in step 2. It always holds the last version that passed.
+Now tell your host to watch `live` instead of `main`. Follow only the part for your host. Do one
+site at a time and look at it after each change.
 
 | Host | Have we tried it? |
 | --- | --- |
@@ -187,48 +210,35 @@ a new deployment, and it names the branch `live`.
 
 If the host starts when `main` moves, it still watches `main`. Go back to the first item.
 
-## Step 4: see it stop something
+## Step 4: see it stop a bad change
 
-Now add a fake secret and see the check refuse it. We use a new private key that opens nothing.
-Never use a real one.
+You add a password that we made up. It opens nothing. Never use a real one.
 
-```bash
-git switch main
-git pull
-git switch -c release-check-test
-ssh-keygen -q -t ed25519 -N "" -C "test" -f release-check-test.txt
-git add -f release-check-test.txt
-git commit -m "Test the release check"
-git push -u origin release-check-test
+Open your project on github.com. Choose **Add file**, then **Create new file**.
+
+### Name of the trial file
+
+```text
+release-check-trial.env
 ```
 
-In the older Windows PowerShell, an empty `""` can get lost. Use Git Bash there.
+### Content of the trial file
 
-Open a pull request from this branch. **Do not merge it.**
-
-**What you see:** the result "Stopped: this change adds a serious problem", with "A private key is
-in the code" and the name of the file. "Move live forward" is skipped and `live` stays where it is.
-
-Then clean up. Close the pull request and run:
-
-```bash
-git switch main
-git push origin --delete release-check-test
-git branch -D release-check-test
-rm -f release-check-test.txt release-check-test.txt.pub
+```ini
+DATABASE_PASSWORD=Kp7vR2mXw9TqL4sZ
 ```
 
-### If GitHub refuses the push
+### Save it, and do not merge it
 
-GitHub has its own protection, called push protection. It blocks known kinds of tokens before they
-reach the repository. That is why we do not use a fake token of a well-known service here. Private
-keys are only blocked when a project has turned on
-[generic patterns](https://docs.github.com/en/code-security/concepts/secret-security/about-push-protection#generic-patterns).
+1. Choose **Commit changes...**.
+2. Pick the option that creates a new branch, then choose **Propose changes**.
+3. Choose **Create pull request**. **Do not merge this one.**
 
-If your push is refused, that protection works, and nothing reached GitHub. The message has a link.
-Open it with the same account and choose **It's used in tests** if you want to go on with this
-test. You may need permission from an administrator.
-[GitHub's guide to a blocked push](https://docs.github.com/en/code-security/how-tos/secure-your-secrets/work-with-leak-prevention/push-protection-on-the-command-line#bypassing-push-protection).
+**What you see:** the result "Stopped: this change adds a serious problem", with "A file with
+passwords or keys is in the repository" and the name of the file. "Move live forward" is skipped and
+`live` stays where it is.
+
+Then clean up: choose **Close pull request**, then **Delete branch**.
 
 ## Two things worth doing next
 

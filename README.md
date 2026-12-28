@@ -55,7 +55,15 @@ change, and `live` still moves.
 
 ## Quick start
 
-Add this file to your project as `.github/workflows/release-check.yml`:
+Add one file to your project, on a new branch.
+
+File name:
+
+```text
+.github/workflows/release-check.yml
+```
+
+File content:
 
 ```yaml
 name: Release Check

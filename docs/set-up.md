@@ -210,9 +210,10 @@ a new deployment, and it names the branch `live`.
 
 If the host starts when `main` moves, it still watches `main`. Go back to the first item.
 
-## Step 4: see it stop a bad change
+## Step 4: test it with a made-up password
 
-You add a password that we made up. It opens nothing. Never use a real one.
+A password must never be in your code. In this test you add a made-up one on purpose, to see the
+check stop it.
 
 Open your project on github.com. Choose **Add file**, then **Create new file**.
 
@@ -223,6 +224,8 @@ release-check-trial.env
 ```
 
 ### Content of the trial file
+
+This is the made-up password. It opens nothing, so it is safe to use here. Never use a real one.
 
 ```ini
 DATABASE_PASSWORD=Kp7vR2mXw9TqL4sZ

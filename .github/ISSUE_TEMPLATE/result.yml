@@ -1,0 +1,42 @@
+name: Wrong or missed result
+description: A false alarm, or a problem the check did not see
+labels: [result]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste a real password, a key or private code. Make up a small example.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened?
+      options:
+        - It reported something that is fine
+        - It missed a real problem
+        - The explanation is wrong or unclear
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      description: The name in the result, for example code-sql-from-request. Leave it empty for a missed problem.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The number after the # in your workflow file, for example v1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: The smallest example that shows it
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

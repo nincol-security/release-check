@@ -1,0 +1,16 @@
+name: Nincol Release Check
+description: Stops a change that adds a leaked password, an unsafe package, risky code or a risky setting
+author: Nincol
+inputs:
+  stop:
+    description: Set to false to only report problems without stopping anything
+    default: 'true'
+  compare-with:
+    description: The branch that holds what is published. Only problems that are not in it stop a change
+    default: live
+outputs:
+  result:
+    description: passed, stopped or unknown
+runs:
+  using: node24
+  main: start/main.mjs

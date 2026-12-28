@@ -1,0 +1,11 @@
+Nincol Release Check
+Copyright 2026 Nincol
+
+This project is licensed under the Apache License, Version 2.0. The licence covers the files in this
+repository: the starter, the publishing step, the tests and the guides.
+
+The checks themselves are a separate work. They are not in this repository and not under this licence.
+The starter gets them from Nincol when it runs. You may run them through this action, free of charge, on
+the projects you work on. You may not publish them, sell them or offer them as your own.
+
+The name Nincol and its logo are not part of the licence.

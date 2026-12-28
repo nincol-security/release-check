@@ -1,0 +1,13 @@
+name: Publish what passed
+description: Moves the branch your host publishes from to the commit that passed Nincol Release Check
+author: Nincol
+inputs:
+  branch:
+    description: The branch your host publishes from
+    default: live
+  token:
+    description: The token of the job, which needs contents write and statuses write
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: ../start/publish.mjs

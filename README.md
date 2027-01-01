@@ -57,6 +57,12 @@ change, and `live` still moves.
 
 Add one file to your project, on a new branch.
 
+The lines that start with `uses: nincol-security/release-check` are the address of this project. Each time the
+check runs, GitHub downloads this action from <https://github.com/nincol-security/release-check>, at the exact
+version in those lines. The action then gets the checks from Nincol, and starts them only if they match the
+checksum stored here.
+[Every step](docs/how-it-works.md).
+
 File name:
 
 ```text

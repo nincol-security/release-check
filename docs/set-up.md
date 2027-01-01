@@ -16,6 +16,10 @@ You need:
 
 ## Step 1: add the file
 
+The lines in the file that start with `uses: nincol-security/release-check` are the address of
+[this project](https://github.com/nincol-security/release-check). GitHub downloads the action from there each
+time it runs. [Every step](how-it-works.md).
+
 Open your project on github.com. Above the list of files, choose **Add file**, then **Create new
 file**. If you prefer your own editor, create the same file on a new branch there.
 
